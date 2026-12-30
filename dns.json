@@ -1,0 +1,16 @@
+{
+  "servers": [
+    { "name": "P2CINE 1", "dns": "https://ckinck1.com" },
+    { "name": "P2CINE 2", "dns": "http://fs227.com" },
+    { "name": "P2CINE 3", "dns": "http://vinjuzt.shop" },
+    { "name": "P2CINE 4", "dns": "http://mt640.com" },
+    { "name": "P2CINE 5", "dns": "http://ded30.com" },
+    { "name": "P2CINE 6", "dns": "http://ded34.com" },
+    { "name": "UNIPLAY 1", "dns": "http://fztip.online" },
+    { "name": "UNIPLAY 2", "dns": "http://fuztip.store" },
+    { "name": "UNIPLAY 3", "dns": "http://eribrz.sbs" },
+    { "name": "UNIPLAY 4", "dns": "http://luptupsbups.com" },
+    { "name": "UNIPLAY 5", "dns": "http://magichpw312.com" },
+    { "name": "UNIPLAY 6", "dns": "http://portal934edu.com" }
+  ]
+}
