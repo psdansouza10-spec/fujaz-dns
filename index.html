@@ -626,6 +626,342 @@
     </main>
 
     <footer class="footer">
+      FUJAZ PLAY · Atualização automática para Roku TV e Android · Revisão 6
+    </footer>
+  </div>
+
+  <script>
+    const REPO_OWNER = "psdansouza10-spec";
+    const REPO_NAME = "fujaz-dns";
+    const FILE_PATH = "dns.json";
+    const BRANCH = "main";
+    const TOKEN_STORAGE_KEY = "fujaz_github_token";
+
+    const REMOTE_DNS_SOURCES = [
+      `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${BRANCH}/${FILE_PATH}`,
+      `https://${REPO_OWNER}.github.io/${REPO_NAME}/${FILE_PATH}`
+    ];
+
+    let editMode = false;
+    let state = {
+      s1: [],
+      s2: [],
+      other: [],
+      originalSha: ""
+    };
+
+    function classifyServer(name) {
+      const compact = String(name || "").toLowerCase().replace(/[\s_-]+/g, "");
+      if (compact.includes("p2cine")) return { key: "s1", title: "Servidor 1", cls: "server-1" };
+      if (compact.includes("uniplay")) return { key: "s2", title: "Servidor 2", cls: "server-2" };
+      return { key: "other", title: "Outros", cls: "server-other" };
+    }
+
+    function extractOrder(name) {
+      const m = String(name || "").match(/(\d+)\s*$/);
+      return m ? parseInt(m[1], 10) : 9999;
+    }
+
+    function showNotice(msg, type = "ok") {
+      const el = document.getElementById("notice");
+      el.textContent = msg;
+      el.className = `notice show ${type}`;
+    }
+
+    function clearNotice() {
+      const el = document.getElementById("notice");
+      el.textContent = "";
+      el.className = "notice";
+    }
+
+    function getSavedToken() {
+      try {
+        return localStorage.getItem(TOKEN_STORAGE_KEY) || "";
+      } catch {
+        return "";
+      }
+    }
+
+    function setSavedToken(token) {
+      try {
+        if (token) localStorage.setItem(TOKEN_STORAGE_KEY, token.trim());
+        else localStorage.removeItem(TOKEN_STORAGE_KEY);
+      } catch {
+        // localStorage unavailable
+      }
+    }
+
+    function renderTokenBox() {
+      const box = document.getElementById("tokenBox");
+      const token = getSavedToken();
+      box.innerHTML = "";
+
+      if (token) {
+        const row = document.createElement("div");
+        row.className = "token-saved";
+
+        const label = document.createElement("span");
+        label.textContent = "✓ Chave ativa";
+
+        const btnClear = document.createElement("button");
+        btnClear.type = "button";
+        btnClear.className = "btn btn-danger btn-small";
+        btnClear.textContent = "Trocar chave";
+        btnClear.addEventListener("click", () => {
+          setSavedToken("");
+          editMode = false;
+          syncEditUi();
+          renderAll();
+          showNotice("Chave removida deste aparelho.", "ok");
+        });
+
+        row.appendChild(label);
+        row.appendChild(btnClear);
+        box.appendChild(row);
+      } else {
+        const title = document.createElement("div");
+        title.style.fontSize = "12px";
+        title.style.color = "#f4f7fc";
+        title.style.fontWeight = "600";
+        title.textContent = "Chave:";
+
+        const row = document.createElement("div");
+        row.className = "token-row";
+
+        const input = document.createElement("input");
+        input.type = "password";
+        input.className = "text-input";
+        input.placeholder = "Cole aqui seu token (github_pat_...)";
+        input.autocomplete = "off";
+
+        const btnSave = document.createElement("button");
+        btnSave.type = "button";
+        btnSave.className = "btn btn-cyan";
+        btnSave.textContent = "Salvar chave";
+        btnSave.addEventListener("click", () => {
+          const val = input.value.trim();
+          if (!val) {
+            showNotice("Cole o toke ease, border-color 0.16s ease;
+    }
+
+    .dns-item:hover {
+      background: var(--card-hover);
+      border-color: rgba(56, 221, 244, 0.32);
+    }
+
+    .dns-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .dns-index {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .dns-url {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      color: var(--text);
+      word-break: break-all;
+    }
+
+    .edit-row-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .group-footer {
+      padding: 0 12px 14px;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .save-bar {
+      margin-top: 18px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .btn-copy {
+      flex-shrink: 0;
+      appearance: none;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-copy:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .btn-copy.copied {
+      border-color: var(--green);
+      color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .state-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .state-box.error {
+      border-color: rgba(248, 113, 113, 0.4);
+      color: var(--danger);
+    }
+
+    .spinner {
+      width: 28px;
+      height: 28px;
+      border: 3px solid rgba(56, 221, 244, 0.2);
+      border-top-color: var(--cyan);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 12px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 30px;
+      color: var(--muted);
+      font-size: 12px;
+      opacity: 0.85;
+    }
+
+    @media (max-width: 560px) {
+      .app-logo {
+        width: 96px;
+        height: 96px;
+      }
+      .stats {
+        gap: 8px;
+      }
+      .stat {
+        padding: 12px 6px;
+      }
+      .stat-value {
+        font-size: 20px;
+      }
+      .dns-item {
+        padding: 10px 12px;
+      }
+      .dns-item.editing {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .edit-row-controls {
+        justify-content: flex-end;
+      }
+      .dns-url {
+        font-size: 12px;
+      }
+      .save-bar .btn {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <svg id="appLogo" class="app-logo" viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo FUJAZ PLAY">
+        <path fill="#0D2230" d="M27 5H81L103 27V81L81 103H27L5 81V27Z" />
+        <path fill="none" stroke="#28DDF6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M10 60V29L29 10H79L91 22" />
+        <path fill="none" stroke="#FFA21B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M98 48V79L79 98H29L17 86" />
+        <path fill="#FFA21B" d="M25 86V41Q25 21 45 21H83L77 26H45Q30 26 30 42V81Z" />
+        <path fill="#28DDF6" d="M33 82V40Q33 29 44 29H79L68 40H48Q45 40 45 44V47H64L53 58H45V71Z" />
+        <path fill="#BAF7FF" d="M44 30H76L72 34H44Q38 34 38 40V68L35 72V40Q35 30 44 30Z" />
+        <path fill="#08121C" stroke="#FFA21B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M88 73A18 18 0 1 1 52 73A18 18 0 1 1 88 73Z" />
+        <path fill="none" stroke="#28DDF6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" d="M85 73A15 15 0 1 1 55 73A15 15 0 1 1 85 73Z" />
+        <path fill="#FFA21B" d="M65 63L80 73L65 83Z" />
+        <path fill="#FFE1A2" d="M66 65L75 71L66 77Z" />
+      </svg>
+      <p class="subtitle">Central de DNS com atualização automática para o app <strong>FUJAZ PLAY</strong> (Android e Roku TV).</p>
+      <div class="logo-badge">
+        <span class="logo-dot"></span>
+        Catálogo Ativo
+      </div>
+    </header>
+
+    <section class="stats">
+      <div class="stat">
+        <div class="stat-value" id="totalCount">—</div>
+        <div class="stat-label">Endereços</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value" id="s1Count">—</div>
+        <div class="stat-label">Servidor 1</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value" id="s2Count">—</div>
+        <div class="stat-label">Servidor 2</div>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="updated" id="updatedAt">Verificando lista…</div>
+      <div class="toolbar-actions">
+        <button class="btn btn-cyan" id="refreshBtn" type="button">Atualizar</button>
+        <button class="btn btn-amber hidden" id="toggleEditBtn" type="button">Editar DNS</button>
+      </div>
+    </div>
+
+    <div id="notice" class="notice"></div>
+
+    <section id="keySetupPanel" class="editor-panel hidden">
+      <div class="editor-title">Acesso</div>
+      <div class="token-row">
+        <input id="quickTokenInput" type="password" class="text-input" placeholder="Chave (github_pat_...)" autocomplete="off" />
+        <button id="quickSaveTokenBtn" type="button" class="btn btn-green">Ativar edição</button>
+      </div>
+      <div class="save-bar" style="margin-top:12px;">
+        <button id="quickCloseKeyBtn" type="button" class="btn btn-small">Fechar</button>
+      </div>
+    </section>
+
+    <section id="editorPanel" class="editor-panel hidden">
+      <div class="editor-title">Editar rotas</div>
+
+      <div class="token-box" id="tokenBox"></div>
+
+      <div id="saveBar" class="save-bar">
+        <button class="btn" id="cancelEditBtn" type="button">Cancelar</button>
+        <button class="btn btn-green" id="saveGithubBtn" type="button">Salvar alterações</button>
+      </div>
+    </section>
+
+    <main id="content" class="groups">
+      <div class="state-box">
+        <div class="spinner"></div>
+        Carregando servidores…
+      </div>
+    </main>
+
+    <footer class="footer">
       FUJAZ PLAY · Atualização automática para Roku TV e Android
     </footer>
   </div>
