@@ -1,763 +1,604 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FUJAZ PLAY — Servidores</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Cpath fill='%230D2230' d='M27 5H81L103 27V81L81 103H27L5 81V27Z'/%3E%3Cpath fill='none' stroke='%2328DDF6' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' d='M10 60V29L29 10H79L91 22'/%3E%3Cpath fill='none' stroke='%23FFA21B' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' d='M98 48V79L79 98H29L17 86'/%3E%3Cpath fill='%23FFA21B' d='M25 86V41Q25 21 45 21H83L77 26H45Q30 26 30 42V81Z'/%3E%3Cpath fill='%2328DDF6' d='M33 82V40Q33 29 44 29H79L68 40H48Q45 40 45 44V47H64L53 58H45V71Z'/%3E%3Cpath fill='%23BAF7FF' d='M44 30H76L72 34H44Q38 34 38 40V68L35 72V40Q35 30 44 30Z'/%3E%3Cpath fill='%2308121C' stroke='%23FFA21B' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' d='M88 73A18 18 0 1 1 52 73A18 18 0 1 1 88 73Z'/%3E%3Cpath fill='none' stroke='%2328DDF6' stroke-width='1' stroke-linejoin='round' stroke-linecap='round' d='M85 73A15 15 0 1 1 55 73A15 15 0 1 1 85 73Z'/%3E%3Cpath fill='%23FFA21B' d='M65 63L80 73L65 83Z'/%3E%3Cpath fill='%23FFE1A2' d='M66 65L75 71L66 77Z'/%3E%3C/svg%3E" />
-  <style>
-    :root {
-      --bg: #040708;
-      --surface: #0d151b;
-      --card: #101a22;
-      --card-hover: #14222c;
-      --input-bg: #081016;
-      --border: #1e313d;
-      --cyan: #38ddf4;
-      --cyan-soft: rgba(56, 221, 244, 0.12);
-      --amber: #ffa829;
-      --amber-soft: rgba(255, 168, 41, 0.12);
-      --green: #22c55e;
-      --green-soft: rgba(34, 197, 94, 0.16);
-      --danger: #f87171;
-      --danger-soft: rgba(248, 113, 113, 0.12);
-      --text: #f4f7fc;
-      --muted: #98b0bf;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background:
-        radial-gradient(900px 500px at 50% -120px, rgba(56, 221, 244, 0.16), transparent 70%),
-        radial-gradient(700px 420px at 90% 100%, rgba(255, 168, 41, 0.08), transparent 70%),
-        var(--bg);
-      color: var(--text);
-      padding: 24px 16px 56px;
-      line-height: 1.5;
-    }
-
-    .container {
-      max-width: 920px;
-      margin: 0 auto;
-    }
-
-    .header {
-      text-align: center;
-      margin-bottom: 22px;
-    }
-
-    .app-logo {
-      width: 112px;
-      height: 112px;
-      margin: 0 auto 14px;
-      display: block;
-      filter: drop-shadow(0 10px 26px rgba(40, 221, 246, 0.32));
-      cursor: pointer;
-      user-select: none;
-      -webkit-user-select: none;
-      -webkit-tap-highlight-color: transparent;
-      transition: transform 0.12s ease;
-    }
-
-    .app-logo:active {
-      transform: scale(0.95);
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .logo-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 11px;
-      border-radius: 999px;
-      background: rgba(34, 197, 94, 0.1);
-      border: 1px solid rgba(34, 197, 94, 0.32);
-      color: #86efac;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-top: 10px;
-    }
-
-    .logo-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 8px var(--green);
-      animation: pulse 1.8s ease-in-out infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.55; transform: scale(0.85); }
-    }
-
-    h1 {
-      font-size: clamp(28px, 5vw, 42px);
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      background: linear-gradient(90deg, #ffffff 0%, #c8f5fc 60%, var(--cyan) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 8px;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      font-size: 14px;
-      max-width: 540px;
-      margin: 0 auto;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .stat {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 12px;
-      text-align: center;
-    }
-
-    .stat-value {
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--cyan);
-      line-height: 1.2;
-    }
-
-    .stat-label {
-      font-size: 11px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-top: 4px;
-    }
-
-    .toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
-    }
-
-    .updated {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .toolbar-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 9px 14px;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.97);
-    }
-
-    .btn-cyan {
-      border-color: rgba(56, 221, 244, 0.45);
-      background: var(--cyan-soft);
-      color: var(--cyan);
-    }
-
-    .btn-cyan:hover {
-      background: rgba(56, 221, 244, 0.22);
-    }
-
-    .btn-amber {
-      border-color: rgba(255, 168, 41, 0.5);
-      background: var(--amber-soft);
-      color: var(--amber);
-    }
-
-    .btn-amber:hover {
-      background: rgba(255, 168, 41, 0.22);
-    }
-
-    .btn-green {
-      border-color: rgba(34, 197, 94, 0.55);
-      background: var(--green);
-      color: #03150a;
-      font-weight: 700;
-    }
-
-    .btn-green:hover {
-      filter: brightness(1.08);
-    }
-
-    .btn-green:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .btn-danger {
-      border-color: rgba(248, 113, 113, 0.4);
-      background: var(--danger-soft);
-      color: var(--danger);
-      padding: 8px 11px;
-    }
-
-    .btn-small {
-      padding: 6px 10px;
-      font-size: 12px;
-      border-radius: 8px;
-    }
-
-    .editor-panel {
-      background: var(--surface);
-      border: 1px solid rgba(255, 168, 41, 0.42);
-      border-radius: 20px;
-      padding: 18px;
-      margin-bottom: 18px;
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
-    }
-
-    .editor-panel.hidden {
-      display: none;
-    }
-
-    .editor-title {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--amber);
-      margin-bottom: 6px;
-    }
-
-    .editor-hint {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    .token-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-
-    .token-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 8px;
-      flex-wrap: wrap;
-    }
-
-    .text-input {
-      flex: 1;
-      min-width: 180px;
-      width: 100%;
-      background: var(--input-bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      color: var(--text);
-      font-size: 13px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      outline: none;
-      transition: border-color 0.16s ease;
-    }
-
-    .text-input:focus {
-      border-color: var(--cyan);
-    }
-
-    .token-saved {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 12px;
-      color: var(--green);
-      flex-wrap: wrap;
-    }
-
-    .notice {
-      border-radius: 12px;
-      padding: 11px 14px;
-      font-size: 13px;
-      margin-bottom: 14px;
-      display: none;
-    }
-
-    .notice.show {
-      display: block;
-    }
-
-    .notice.ok {
-      background: var(--green-soft);
-      border: 1px solid rgba(34, 197, 94, 0.45);
-      color: #86efac;
-    }
-
-    .notice.err {
-      background: var(--danger-soft);
-      border: 1px solid rgba(248, 113, 113, 0.45);
-      color: #fca5a5;
-    }
-
-    .groups {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
-    }
-
-    .group-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
-    }
-
-    .group-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--border);
-      background: linear-gradient(90deg, rgba(56, 221, 244, 0.08), transparent 65%);
-      gap: 10px;
-    }
-
-    .group-card.server-2 .group-header {
-      background: linear-gradient(90deg, rgba(255, 168, 41, 0.08), transparent 65%);
-    }
-
-    .group-title {
-      font-size: 18px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .group-bar {
-      width: 4px;
-      height: 20px;
-      border-radius: 4px;
-      background: var(--cyan);
-    }
-
-    .group-card.server-2 .group-bar {
-      background: var(--amber);
-    }
-
-    .group-badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--green-soft);
-      color: var(--green);
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-    }
-
-    .dns-list {
-      padding: 12px;
-      display: grid;
-      gap: 8px;
-    }
-
-    .dns-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: var(--card);
-      border: 1px solid transparent;
-      border-radius: 12px;
-      padding: 12px 14px;
-      transition: background 0.16s ease, border-color 0.16s ease;
-    }
-
-    .dns-item:hover {
-      background: var(--card-hover);
-      border-color: rgba(56, 221, 244, 0.32);
-    }
-
-    .dns-meta {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .dns-index {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 4px;
-    }
-
-    .dns-url {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 13px;
-      color: var(--text);
-      word-break: break-all;
-    }
-
-    .edit-row-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .group-footer {
-      padding: 0 12px 14px;
-      display: flex;
-      justify-content: flex-start;
-    }
-
-    .save-bar {
-      margin-top: 18px;
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-
-    .btn-copy {
-      flex-shrink: 0;
-      appearance: none;
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .btn-copy:hover {
-      border-color: var(--cyan);
-      color: var(--cyan);
-    }
-
-    .btn-copy.copied {
-      border-color: var(--green);
-      color: var(--green);
-      background: var(--green-soft);
-    }
-
-    .state-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 36px 20px;
-      text-align: center;
-      color: var(--muted);
-    }
-
-    .state-box.error {
-      border-color: rgba(248, 113, 113, 0.4);
-      color: var(--danger);
-    }
-
-    .spinner {
-      width: 28px;
-      height: 28px;
-      border: 3px solid rgba(56, 221, 244, 0.2);
-      border-top-color: var(--cyan);
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-      margin: 0 auto 12px;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    .footer {
-      text-align: center;
-      margin-top: 30px;
-      color: var(--muted);
-      font-size: 12px;
-      opacity: 0.85;
-    }
-
-    @media (max-width: 560px) {
-      .app-logo {
-        width: 96px;
-        height: 96px;
-      }
-      .stats {
-        gap: 8px;
-      }
-      .stat {
-        padding: 12px 6px;
-      }
-      .stat-value {
-        font-size: 20px;
-      }
-      .dns-item {
-        padding: 10px 12px;
-      }
-      .dns-item.editing {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      .edit-row-controls {
-        justify-content: flex-end;
-      }
-      .dns-url {
-        font-size: 12px;
-      }
-      .save-bar .btn {
-        flex: 1;
-      }
-    }
-
-    body.editing-active {
-      padding-bottom: 104px;
-    }
-
-    .sticky-save-bar {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 50;
-      background: rgba(13, 21, 27, 0.96);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-top: 1px solid rgba(56, 221, 244, 0.28);
-      padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
-      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.55);
-    }
-
-    .sticky-save-inner {
-      max-width: 920px;
-      margin: 0 auto;
-      display: flex;
-      gap: 10px;
-      justify-content: flex-end;
-      align-items: center;
-    }
-
-    .group-header-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .btn-order-toggle.active {
-      border-color: var(--cyan);
-      background: var(--cyan-soft);
-      color: var(--cyan);
-    }
-
-    @media (max-width: 560px) {
-      .sticky-save-inner .btn {
-        flex: 1;
-        padding: 11px 12px;
-      }
-      .group-header {
-        padding: 14px 14px;
-      }
-      .group-title {
-        font-size: 16px;
-      }
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FUJAZ PLAY — Servidores</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Cpath fill='%230D2230' d='M27 5H81L103 27V81L81 103H27L5 81V27Z'/%3E%3Cpath fill='none' stroke='%2328DDF6' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' d='M10 60V29L29 10H79L91 22'/%3E%3Cpath fill='none' stroke='%23FFA21B' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' d='M98 48V79L79 98H29L17 86'/%3E%3Cpath fill='%23FFA21B' d='M25 86V41Q25 21 45 21H83L77 26H45Q30 26 30 42V81Z'/%3E%3Cpath fill='%2328DDF6' d='M33 82V40Q33 29 44 29H79L68 40H48Q45 40 45 44V47H64L53 58H45V71Z'/%3E%3Cpath fill='%23BAF7FF' d='M44 30H76L72 34H44Q38 34 38 40V68L35 72V40Q35 30 44 30Z'/%3E%3Cpath fill='%2308121C' stroke='%23FFA21B' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' d='M88 73A18 18 0 1 1 52 73A18 18 0 1 1 88 73Z'/%3E%3Cpath fill='none' stroke='%2328DDF6' stroke-width='1' stroke-linejoin='round' stroke-linecap='round' d='M85 73A15 15 0 1 1 55 73A15 15 0 1 1 85 73Z'/%3E%3Cpath fill='%23FFA21B' d='M65 63L80 73L65 83Z'/%3E%3Cpath fill='%23FFE1A2' d='M66 65L75 71L66 77Z'/%3E%3C/svg%3E" />
+<style>:root{--bg:#040708;--surface:#0d151b;--card:#101a22;--card-hover:#14222c;--input-bg:#081016;--border:#1e313d;--cyan:#38ddf4;--cyan-soft:rgba(56,221,244,0.12);--amber:#ffa829;--amber-soft:rgba(255,168,41,0.12);--green:#22c55e;--green-soft:rgba(34,197,94,0.16);--danger:#f87171;--danger-soft:rgba(248,113,113,0.12);--text:#f4f7fc;--muted:#98b0bf}*{box-sizing:border-box;margin:0;padding:0}body{min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;background:radial-gradient(900px 500px at 50% -120px,rgba(56,221,244,0.16),transparent 70%),radial-gradient(700px 420px at 90% 100%,rgba(255,168,41,0.08),transparent 70%),var(--bg);color:var(--text);padding:24px 16px 56px;line-height:1.5}.container{max-width:920px;margin:0 auto}.header{text-align:center;margin-bottom:22px}.app-logo{width:112px;height:112px;margin:0 auto 14px;display:block;filter:drop-shadow(0 10px 26px rgba(40,221,246,0.32));cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:transform 0.12s ease}.app-logo:active{transform:scale(0.95)}.hidden{display:none !important}.logo-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.32);color:#86efac;font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-top:10px}.logo-dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 1.8s ease-in-out infinite}@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.55;transform:scale(0.85)}}h1{font-size:clamp(28px,5vw,42px);font-weight:800;letter-spacing:0.04em;background:linear-gradient(90deg,#ffffff 0%,#c8f5fc 60%,var(--cyan) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px}.subtitle{color:var(--muted);font-size:14px;max-width:540px;margin:0 auto}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}.stat{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px 12px;text-align:center}.stat-value{font-size:24px;font-weight:800;color:var(--cyan);line-height:1.2}.stat-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-top:4px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap}.updated{font-size:12px;color:var(--muted)}.toolbar-actions{display:flex;gap:8px;flex-wrap:wrap}.btn{appearance:none;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:13px;font-weight:600;padding:9px 14px;border-radius:10px;cursor:pointer;transition:all 0.16s ease}.btn:active{transform:scale(0.97)}.btn-cyan{border-color:rgba(56,221,244,0.45);background:var(--cyan-soft);color:var(--cyan)}.btn-cyan:hover{background:rgba(56,221,244,0.22)}.btn-amber{border-color:rgba(255,168,41,0.5);background:var(--amber-soft);color:var(--amber)}.btn-amber:hover{background:rgba(255,168,41,0.22)}.btn-green{border-color:rgba(34,197,94,0.55);background:var(--green);color:#03150a;font-weight:700}.btn-green:hover{filter:brightness(1.08)}.btn-green:disabled{opacity:0.55;cursor:not-allowed}.btn-danger{border-color:rgba(248,113,113,0.4);background:var(--danger-soft);color:var(--danger);padding:8px 11px}.btn-small{padding:6px 10px;font-size:12px;border-radius:8px}.editor-panel{background:var(--surface);border:1px solid rgba(255,168,41,0.42);border-radius:20px;padding:18px;margin-bottom:18px;box-shadow:0 12px 34px rgba(0,0,0,0.35)}.editor-panel.hidden{display:none}.editor-title{font-size:17px;font-weight:700;color:var(--amber);margin-bottom:6px}.editor-hint{font-size:12px;color:var(--muted);margin-bottom:14px}.token-box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:14px}.token-row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.text-input{flex:1;min-width:180px;width:100%;background:var(--input-bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;color:var(--text);font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;outline:none;transition:border-color 0.16s ease}.text-input:focus{border-color:var(--cyan)}.token-saved{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:var(--green);flex-wrap:wrap}.notice{border-radius:12px;padding:11px 14px;font-size:13px;margin-bottom:14px;display:none}.notice.show{display:block}.notice.ok{background:var(--green-soft);border:1px solid rgba(34,197,94,0.45);color:#86efac}.notice.err{background:var(--danger-soft);border:1px solid rgba(248,113,113,0.45);color:#fca5a5}.groups{display:grid;grid-template-columns:1fr;gap:18px}.group-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;overflow:hidden;box-shadow:0 12px 34px rgba(0,0,0,0.35)}.group-header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--border);background:linear-gradient(90deg,rgba(56,221,244,0.08),transparent 65%);gap:10px}.group-card.server-2 .group-header{background:linear-gradient(90deg,rgba(255,168,41,0.08),transparent 65%)}.group-title{font-size:18px;font-weight:700;display:flex;align-items:center;gap:10px}.group-bar{width:4px;height:20px;border-radius:4px;background:var(--cyan)}.group-card.server-2 .group-bar{background:var(--amber)}.group-badge{font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--green-soft);color:var(--green);letter-spacing:0.05em;text-transform:uppercase}.dns-list{padding:12px;display:grid;gap:8px}.dns-item{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid transparent;border-radius:12px;padding:12px 14px;transition:background 0.16s ease,border-color 0.16s ease}.dns-item:hover{background:var(--card-hover);border-color:rgba(56,221,244,0.32)}.dns-meta{min-width:0;flex:1}.dns-index{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:4px}.dns-url{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:13px;color:var(--text);word-break:break-all}.edit-row-controls{display:flex;align-items:center;gap:6px;flex-shrink:0}.group-footer{padding:0 12px 14px;display:flex;justify-content:flex-start}.save-bar{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}.btn-copy{flex-shrink:0;appearance:none;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:12px;font-weight:600;padding:6px 12px;border-radius:8px;cursor:pointer;transition:all 0.15s ease}.btn-copy:hover{border-color:var(--cyan);color:var(--cyan)}.btn-copy.copied{border-color:var(--green);color:var(--green);background:var(--green-soft)}.state-box{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:36px 20px;text-align:center;color:var(--muted)}.state-box.error{border-color:rgba(248,113,113,0.4);color:var(--danger)}.spinner{width:28px;height:28px;border:3px solid rgba(56,221,244,0.2);border-top-color:var(--cyan);border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 12px}@keyframes spin{to{transform:rotate(360deg)}}.footer{text-align:center;margin-top:30px;color:var(--muted);font-size:12px;opacity:0.85}@media (max-width:560px){.app-logo{width:96px;height:96px}.stats{gap:8px}.stat{padding:12px 6px}.stat-value{font-size:20px}.dns-item{padding:10px 12px}.dns-item.editing{flex-direction:column;align-items:stretch}.edit-row-controls{justify-content:flex-end}.dns-url{font-size:12px}.save-bar .btn{flex:1}}body.editing-active{padding-bottom:104px}.sticky-save-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(13,21,27,0.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(56,221,244,0.28);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 28px rgba(0,0,0,0.55)}.sticky-save-inner{max-width:920px;margin:0 auto;display:flex;gap:10px;justify-content:flex-end;align-items:center}.group-header-right{display:flex;align-items:center;gap:8px;flex-shrink:0}.btn-order-toggle.active{border-color:var(--cyan);background:var(--cyan-soft);color:var(--cyan)}@media (max-width:560px){.sticky-save-inner .btn{flex:1;padding:11px 12px}.group-header{padding:14px 14px}.group-title{font-size:16px}}</style>
 </head>
 <body>
-  <div class="container">
-    <header class="header">
-      <svg id="appLogo" class="app-logo" viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo FUJAZ PLAY">
-        <path fill="#0D2230" d="M27 5H81L103 27V81L81 103H27L5 81V27Z" />
-        <path fill="none" stroke="#28DDF6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M10 60V29L29 10H79L91 22" />
-        <path fill="none" stroke="#FFA21B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M98 48V79L79 98H29L17 86" />
-        <path fill="#FFA21B" d="M25 86V41Q25 21 45 21H83L77 26H45Q30 26 30 42V81Z" />
-        <path fill="#28DDF6" d="M33 82V40Q33 29 44 29H79L68 40H48Q45 40 45 44V47H64L53 58H45V71Z" />
-        <path fill="#BAF7FF" d="M44 30H76L72 34H44Q38 34 38 40V68L35 72V40Q35 30 44 30Z" />
-        <path fill="#08121C" stroke="#FFA21B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M88 73A18 18 0 1 1 52 73A18 18 0 1 1 88 73Z" />
-        <path fill="none" stroke="#28DDF6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" d="M85 73A15 15 0 1 1 55 73A15 15 0 1 1 85 73Z" />
-        <path fill="#FFA21B" d="M65 63L80 73L65 83Z" />
-        <path fill="#FFE1A2" d="M66 65L75 71L66 77Z" />
-      </svg>
-      <p class="subtitle">Central de DNS com atualização automática para o app <strong>FUJAZ PLAY</strong> (Android e Roku TV).</p>
-      <div class="logo-badge">
-        <span class="logo-dot"></span>
-        Catálogo Ativo
-      </div>
-    </header>
-
-    <section class="stats">
-      <div class="stat">
-        <div class="stat-value" id="totalCount">—</div>
-        <div class="stat-label">Endereços</div>
-      </div>
-      <div class="stat">
-        <div class="stat-value" id="s1Count">—</div>
-        <div class="stat-label">Servidor 1</div>
-      </div>
-      <div class="stat">
-        <div class="stat-value" id="s2Count">—</div>
-        <div class="stat-label">Servidor 2</div>
-      </div>
-    </section>
-
-    <div class="toolbar">
-      <div class="updated" id="updatedAt">Verificando lista…</div>
-      <div class="toolbar-actions">
-        <button class="btn btn-cyan" id="refreshBtn" type="button">Atualizar</button>
-        <button class="btn btn-amber hidden" id="toggleEditBtn" type="button">Editar DNS</button>
-      </div>
-    </div>
-
-    <div id="notice" class="notice"></div>
-
-    <section id="keySetupPanel" class="editor-panel hidden">
-      <div class="editor-title">Acesso</div>
-      <div id="keySetupBody"></div>
-      <div class="save-bar" style="margin-top:12px;">
-        <button id="quickCloseKeyBtn" type="button" class="btn btn-small">Fechar</button>
-      </div>
-    </section>
-
-    <section id="editorBar" class="sticky-save-bar hidden">
-      <div class="sticky-save-inner">
-        <button class="btn btn-order-toggle" id="toggleReorderBtn" type="button">Reordenar</button>
-        <button class="btn" id="cancelEditBtn" type="button">Cancelar</button>
-        <button class="btn btn-green" id="saveGithubBtn" type="button">Salvar</button>
-      </div>
-    </section>
-
-    <main id="content" class="groups">
-      <div class="state-box">
-        <div class="spinner"></div>
-        Carregando servidores…
-      </div>
-    </main>
-
-    <footer class="footer">
-      FUJAZ PLAY · Atualização automática para Roku TV e Android
-    </footer>
-  </div>
-
-  <script>
-    const REPO_OWNER = "psdansouza10-spec";
-    const REPO_NAME = "fujaz-dns";
-    const FILE_PATH = "dns.json";
-    const BRANCH = "main";
-    const TOKEN_STORAGE_KEY = "fujaz_github_token";
-
-    const REMOTE_DNS_SOURCES = [
-      `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${BRANCH}/${FILE_PATH}`,
-      `https://${REPO_OWNER}.github.io/${REPO_NAME}/${FILE_PATH}`
-    ];
-
-    let editMode = false;
-    let reorderMode = false;
-    let state = {
-      s1: [],
-      s2: [],
-      other: [],
-      originalSha: ""
-    };
-
-    function classifyServer(name) {
-      const compact = String(name || "").toLowerCase().replace(/[\s_-]+/g, "");
-      if (compact.includes("p2cine")) return { key: "s1", title: "Servidor 1", cls: "server-1" };
-      if (compact.includes("uniplay")) return { key: "s2", title: "Servidor 2", cls: "server-2" };
-      return { key: "other", title: "Outros", cls: "server-other" };
-    }
-
-    function extractOrder(name) {
-      const m = String(name || "").match(/(\d+)\s*$/);
-      return m ? parseInt(m[1], 10) : 9999;
-    }
-
-    function showNotice(msg, type = "ok") {
-      const el = document.getElementById("notice");
-      el.textContent = msg;
-      el.className = `notice show ${type}`;
-    }
-
-    function clearNotice() {
-      const el = document.getElementById("notice");
-      el.textContent = "";
-      el.className = "notice";
-    }
-
-    function getSavedToken() {
-      try {
-        return localStorage.getItem(TOKEN_STORAGE_KEY) || "";
-      } catch {
-        return "";
-      }
-    }
-
-    function setSavedToken(token) {
-      try {
-        if (token) localStorage.setItem(TOKEN_STORAGE_KEY, token.trim());
-        else localStorage.removeItem(TOKEN_STORAGE_KEY);
-      } catch {
-        // localStorage unavailable
-      }
-    }
-
-    function renderTokenBox() {
-      const box = document.getElementById("keySetupBody");
-      const token = getSavedToken();
-      box.innerHTML = "";
-
-      if (token) {
-        const row = document.createElement("div");
-        row.className = "token-saved";
-
-        const label = document.createElement("span");
-        label.textContent = "✓ Chave ativa neste aparelho";
-
-        const btnClear = document.createElement("button");
-        btnClear.type = "button";
-        btnClear.className = "btn btn-danger btn-small";
-        btnClear.textContent = "Remover chave";
-        btnClear.addEventListener("click", () => {
-          if (!confirm("Remover a chave deste aparelho?")) return;
-          setSavedToken("");
-          editMode = false;
-          reorderMode = false;
-          document.getElementById("keySetupPanel").classList.add("hidd
+<div class="container">
+<header class="header">
+<svg id="appLogo" class="app-logo" viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo FUJAZ PLAY">
+<path fill="#0D2230" d="M27 5H81L103 27V81L81 103H27L5 81V27Z" />
+<path fill="none" stroke="#28DDF6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M10 60V29L29 10H79L91 22" />
+<path fill="none" stroke="#FFA21B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M98 48V79L79 98H29L17 86" />
+<path fill="#FFA21B" d="M25 86V41Q25 21 45 21H83L77 26H45Q30 26 30 42V81Z" />
+<path fill="#28DDF6" d="M33 82V40Q33 29 44 29H79L68 40H48Q45 40 45 44V47H64L53 58H45V71Z" />
+<path fill="#BAF7FF" d="M44 30H76L72 34H44Q38 34 38 40V68L35 72V40Q35 30 44 30Z" />
+<path fill="#08121C" stroke="#FFA21B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M88 73A18 18 0 1 1 52 73A18 18 0 1 1 88 73Z" />
+<path fill="none" stroke="#28DDF6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" d="M85 73A15 15 0 1 1 55 73A15 15 0 1 1 85 73Z" />
+<path fill="#FFA21B" d="M65 63L80 73L65 83Z" />
+<path fill="#FFE1A2" d="M66 65L75 71L66 77Z" />
+</svg>
+<p class="subtitle">Central de DNS com atualização automática para o app <strong>FUJAZ PLAY</strong> (Android e Roku TV).</p>
+<div class="logo-badge">
+<span class="logo-dot"></span>
+Catálogo Ativo
+</div>
+</header>
+<section class="stats">
+<div class="stat">
+<div class="stat-value" id="totalCount">—</div>
+<div class="stat-label">Endereços</div>
+</div>
+<div class="stat">
+<div class="stat-value" id="s1Count">—</div>
+<div class="stat-label">Servidor 1</div>
+</div>
+<div class="stat">
+<div class="stat-value" id="s2Count">—</div>
+<div class="stat-label">Servidor 2</div>
+</div>
+</section>
+<div class="toolbar">
+<div class="updated" id="updatedAt">Verificando lista…</div>
+<div class="toolbar-actions">
+<button class="btn btn-cyan" id="refreshBtn" type="button">Atualizar</button>
+<button class="btn btn-amber hidden" id="toggleEditBtn" type="button">Editar DNS</button>
+</div>
+</div>
+<div id="notice" class="notice"></div>
+<section id="keySetupPanel" class="editor-panel hidden">
+<div class="editor-title">Acesso</div>
+<div id="keySetupBody"></div>
+<div class="save-bar" style="margin-top:12px;">
+<button id="quickCloseKeyBtn" type="button" class="btn btn-small">Fechar</button>
+</div>
+</section>
+<section id="editorBar" class="sticky-save-bar hidden">
+<div class="sticky-save-inner">
+<button class="btn btn-order-toggle" id="toggleReorderBtn" type="button">Reordenar</button>
+<button class="btn" id="cancelEditBtn" type="button">Cancelar</button>
+<button class="btn btn-green" id="saveGithubBtn" type="button">Salvar</button>
+</div>
+</section>
+<main id="content" class="groups">
+<div class="state-box">
+<div class="spinner"></div>
+Carregando servidores…
+</div>
+</main>
+<footer class="footer">
+FUJAZ PLAY · Atualização automática para Roku TV e Android
+</footer>
+</div>
+<script>
+const REPO_OWNER = "psdansouza10-spec";
+const REPO_NAME = "fujaz-dns";
+const FILE_PATH = "dns.json";
+const BRANCH = "main";
+const TOKEN_STORAGE_KEY = "fujaz_github_token";
+const REMOTE_DNS_SOURCES = [
+`https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${BRANCH}/${FILE_PATH}`,
+`https://${REPO_OWNER}.github.io/${REPO_NAME}/${FILE_PATH}`
+];
+let editMode = false;
+let reorderMode = false;
+let state = {
+s1: [],
+s2: [],
+other: [],
+originalSha: ""
+};
+function classifyServer(name) {
+const compact = String(name || "").toLowerCase().replace(/[\s_-]+/g, "");
+if (compact.includes("p2cine")) return { key: "s1", title: "Servidor 1", cls: "server-1" };
+if (compact.includes("uniplay")) return { key: "s2", title: "Servidor 2", cls: "server-2" };
+return { key: "other", title: "Outros", cls: "server-other" };
+}
+function extractOrder(name) {
+const m = String(name || "").match(/(\d+)\s*$/);
+return m ? parseInt(m[1], 10) : 9999;
+}
+function showNotice(msg, type = "ok") {
+const el = document.getElementById("notice");
+el.textContent = msg;
+el.className = `notice show ${type}`;
+}
+function clearNotice() {
+const el = document.getElementById("notice");
+el.textContent = "";
+el.className = "notice";
+}
+function getSavedToken() {
+try {
+return localStorage.getItem(TOKEN_STORAGE_KEY) || "";
+} catch {
+return "";
+}
+}
+function setSavedToken(token) {
+try {
+if (token) localStorage.setItem(TOKEN_STORAGE_KEY, token.trim());
+else localStorage.removeItem(TOKEN_STORAGE_KEY);
+} catch {
+}
+}
+function renderTokenBox() {
+const box = document.getElementById("keySetupBody");
+const token = getSavedToken();
+box.innerHTML = "";
+if (token) {
+const row = document.createElement("div");
+row.className = "token-saved";
+const label = document.createElement("span");
+label.textContent = "✓ Chave ativa neste aparelho";
+const btnClear = document.createElement("button");
+btnClear.type = "button";
+btnClear.className = "btn btn-danger btn-small";
+btnClear.textContent = "Remover chave";
+btnClear.addEventListener("click", () => {
+if (!confirm("Remover a chave deste aparelho?")) return;
+setSavedToken("");
+editMode = false;
+reorderMode = false;
+document.getElementById("keySetupPanel").classList.add("hidden");
+syncEditUi();
+renderAll();
+showNotice("Chave removida.", "ok");
+});
+row.appendChild(label);
+row.appendChild(btnClear);
+box.appendChild(row);
+} else {
+const row = document.createElement("div");
+row.className = "token-row";
+const input = document.createElement("input");
+input.id = "quickTokenInput";
+input.type = "password";
+input.className = "text-input";
+input.placeholder = "Chave (github_pat_...)";
+input.autocomplete = "off";
+const btnSave = document.createElement("button");
+btnSave.type = "button";
+btnSave.className = "btn btn-green";
+btnSave.textContent = "Ativar edição";
+btnSave.addEventListener("click", () => {
+const val = input.value.trim();
+if (!val) {
+showNotice("Cole o token do GitHub antes de ativar.", "err");
+return;
+}
+setSavedToken(val);
+document.getElementById("keySetupPanel").classList.add("hidden");
+syncEditUi();
+showNotice("Edição liberada.", "ok");
+});
+row.appendChild(input);
+row.appendChild(btnSave);
+box.appendChild(row);
+}
+}
+function updateStats() {
+document.getElementById("totalCount").textContent =
+state.s1.length + state.s2.length + state.other.length;
+document.getElementById("s1Count").textContent = state.s1.length;
+document.getElementById("s2Count").textContent = state.s2.length;
+}
+function getCandidateUrls() {
+const ts = Date.now();
+const urls = [];
+const isHttp = location.protocol === "http:" || location.protocol === "https:";
+if (isHttp) {
+urls.push(`./${FILE_PATH}?t=${ts}`);
+}
+REMOTE_DNS_SOURCES.forEach((u) => urls.push(`${u}?t=${ts}`));
+return urls;
+}
+async function fetchWithTimeout(url, options = {}, timeoutMs = 5000) {
+const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+try {
+return await fetch(url, {
+...options,
+signal: controller ? controller.signal : undefined
+});
+} finally {
+if (timer) clearTimeout(timer);
+}
+}
+async function fetchDnsJson() {
+const urls = getCandidateUrls();
+let lastError = null;
+for (const url of urls) {
+try {
+const res = await fetchWithTimeout(url, { cache: "no-store" }, 4000);
+if (!res.ok) throw new Error(`HTTP ${res.status}`);
+return { data: await res.json(), sha: "" };
+} catch (err) {
+lastError = err.name === "AbortError" ? new Error("Tempo esgotado") : err;
+}
+}
+throw lastError || new Error("Sem conexão com o catálogo");
+}
+function encodeBase64Utf8(str) {
+return btoa(unescape(encodeURIComponent(str)));
+}
+function buildDnsPayload() {
+const servers = [];
+state.s1.forEach((item, idx) => {
+const dns = String(item.dns || "").trim();
+if (!dns) return;
+servers.push({ name: `P2CINE ${idx + 1}`, dns });
+});
+state.s2.forEach((item, idx) => {
+const dns = String(item.dns || "").trim();
+if (!dns) return;
+servers.push({ name: `UNIPLAY ${idx + 1}`, dns });
+});
+state.other.forEach((item) => {
+const dns = String(item.dns || "").trim();
+if (!dns) return;
+servers.push({ name: item.name || "SERVIDOR", dns });
+});
+return { servers };
+}
+async function saveToGithub() {
+const token = getSavedToken();
+if (!token) {
+showNotice("Salve primeiro a sua chave pessoal do GitHub logo acima.", "err");
+return;
+}
+const cleanS1 = state.s1.filter((x) => String(x.dns || "").trim());
+const cleanS2 = state.s2.filter((x) => String(x.dns || "").trim());
+if (!cleanS1.length && !cleanS2.length && !state.other.length) {
+showNotice("Adicione pelo menos um endereço antes de salvar.", "err");
+return;
+}
+const btn = document.getElementById("saveGithubBtn");
+btn.disabled = true;
+btn.textContent = "Salvando…";
+clearNotice();
+try {
+const apiUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${FILE_PATH}`;
+const shaRes = await fetch(`${apiUrl}?ref=${BRANCH}&t=${Date.now()}`, {
+cache: "no-store",
+headers: {
+Accept: "application/vnd.github+json",
+Authorization: `Bearer ${token}`
+}
+});
+if (!shaRes.ok) {
+throw new Error(
+shaRes.status === 401 || shaRes.status === 403
+? "Chave do GitHub inválida ou sem permissão de escrita no repositório fujaz-dns."
+: `Erro ao consultar arquivo (HTTP ${shaRes.status}).`
+);
+}
+const shaData = await shaRes.json();
+const payload = buildDnsPayload();
+const jsonText = JSON.stringify(payload, null, 2) + "\n";
+const putRes = await fetch(apiUrl, {
+method: "PUT",
+headers: {
+Accept: "application/vnd.github+json",
+Authorization: `Bearer ${token}`,
+"Content-Type": "application/json"
+},
+body: JSON.stringify({
+message: "Atualiza dns.json pelo painel web",
+content: encodeBase64Utf8(jsonText),
+sha: shaData.sha,
+branch: BRANCH
+})
+});
+if (!putRes.ok) {
+const errText = await putRes.text();
+throw new Error(
+putRes.status === 401 || putRes.status === 403
+? "Sem permissão para salvar. Confira se o token tem 'Contents: Read and write' no repositório fujaz-dns."
+: `Falha ao salvar (HTTP ${putRes.status}): ${errText.slice(0, 120)}`
+);
+}
+const result = await putRes.json();
+state.originalSha = result.content?.sha || "";
+state.s1 = cleanS1.map((x, i) => ({ name: `P2CINE ${i + 1}`, dns: x.dns.trim(), order: i + 1 }));
+state.s2 = cleanS2.map((x, i) => ({ name: `UNIPLAY ${i + 1}`, dns: x.dns.trim(), order: i + 1 }));
+editMode = false;
+reorderMode = false;
+syncEditUi();
+renderAll();
+updateStats();
+const now = new Date();
+document.getElementById("updatedAt").textContent =
+`Salvo às ${now.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}`;
+showNotice("Alterações salvas!", "ok");
+} catch (err) {
+showNotice(err.message || "Erro ao salvar no GitHub.", "err");
+} finally {
+btn.disabled = false;
+btn.textContent = "Salvar";
+}
+}
+async function copyText(text, btn) {
+try {
+await navigator.clipboard.writeText(text);
+} catch {
+const input = document.createElement("textarea");
+input.value = text;
+document.body.appendChild(input);
+input.select();
+document.execCommand("copy");
+document.body.removeChild(input);
+}
+btn.textContent = "Copiado!";
+btn.classList.add("copied");
+setTimeout(() => {
+btn.textContent = "Copiar";
+btn.classList.remove("copied");
+}, 1500);
+}
+function renderGroup(groupKey, groupTitle, groupClass) {
+const items = state[groupKey];
+const card = document.createElement("section");
+card.className = `group-card ${groupClass}`;
+const header = document.createElement("div");
+header.className = "group-header";
+const title = document.createElement("div");
+title.className = "group-title";
+const bar = document.createElement("span");
+bar.className = "group-bar";
+title.appendChild(bar);
+title.appendChild(document.createTextNode(groupTitle));
+const right = document.createElement("div");
+right.className = "group-header-right";
+if (editMode && (groupKey === "s1" || groupKey === "s2")) {
+const btnAddTop = document.createElement("button");
+btnAddTop.type = "button";
+btnAddTop.className = groupKey === "s1" ? "btn btn-cyan btn-small" : "btn btn-amber btn-small";
+btnAddTop.textContent = "+ Adicionar";
+btnAddTop.addEventListener("click", () => {
+state[groupKey].push({
+name: groupKey === "s1" ? `P2CINE ${state.s1.length + 1}` : `UNIPLAY ${state.s2.length + 1}`,
+dns: "http://",
+order: state[groupKey].length + 1
+});
+updateStats();
+renderAll();
+const newInput = document.getElementById(`input-${groupKey}-${state[groupKey].length - 1}`);
+if (newInput) {
+newInput.scrollIntoView({ behavior: "smooth", block: "center" });
+newInput.focus();
+}
+});
+right.appendChild(btnAddTop);
+} else {
+const badge = document.createElement("span");
+badge.className = "group-badge";
+badge.textContent = `${items.length} ativo${items.length === 1 ? "" : "s"}`;
+right.appendChild(badge);
+}
+header.appendChild(title);
+header.appendChild(right);
+card.appendChild(header);
+const list = document.createElement("div");
+list.className = "dns-list";
+items.forEach((item, idx) => {
+const row = document.createElement("div");
+row.className = editMode ? "dns-item editing" : "dns-item";
+const meta = document.createElement("div");
+meta.className = "dns-meta";
+const label = document.createElement("div");
+label.className = "dns-index";
+label.textContent = `Rota ${idx + 1}`;
+meta.appendChild(label);
+if (editMode) {
+const input = document.createElement("input");
+input.id = `input-${groupKey}-${idx}`;
+input.type = "url";
+input.className = "text-input";
+input.value = item.dns;
+input.placeholder = "http://exemplo.com";
+input.addEventListener("input", (e) => {
+state[groupKey][idx].dns = e.target.value;
+});
+meta.appendChild(input);
+const controls = document.createElement("div");
+controls.className = "edit-row-controls";
+if (reorderMode) {
+const btnUp = document.createElement("button");
+btnUp.type = "button";
+btnUp.className = "btn btn-small";
+btnUp.textContent = "↑";
+btnUp.title = "Subir";
+btnUp.disabled = idx === 0;
+btnUp.addEventListener("click", () => {
+if (idx === 0) return;
+const tmp = state[groupKey][idx - 1];
+state[groupKey][idx - 1] = state[groupKey][idx];
+state[groupKey][idx] = tmp;
+renderAll();
+});
+const btnDown = document.createElement("button");
+btnDown.type = "button";
+btnDown.className = "btn btn-small";
+btnDown.textContent = "↓";
+btnDown.title = "Descer";
+btnDown.disabled = idx === items.length - 1;
+btnDown.addEventListener("click", () => {
+if (idx >= items.length - 1) return;
+const tmp = state[groupKey][idx + 1];
+state[groupKey][idx + 1] = state[groupKey][idx];
+state[groupKey][idx] = tmp;
+renderAll();
+});
+controls.appendChild(btnUp);
+controls.appendChild(btnDown);
+} else {
+const btnDel = document.createElement("button");
+btnDel.type = "button";
+btnDel.className = "btn btn-danger btn-small";
+btnDel.textContent = "Excluir";
+btnDel.addEventListener("click", () => {
+if (!confirm(`Excluir Rota ${idx + 1} (${groupTitle})?`)) return;
+state[groupKey].splice(idx, 1);
+updateStats();
+renderAll();
+});
+controls.appendChild(btnDel);
+}
+row.appendChild(meta);
+row.appendChild(controls);
+} else {
+const url = document.createElement("div");
+url.className = "dns-url";
+url.textContent = item.dns;
+meta.appendChild(url);
+const copyBtn = document.createElement("button");
+copyBtn.type = "button";
+copyBtn.className = "btn-copy";
+copyBtn.textContent = "Copiar";
+copyBtn.addEventListener("click", () => copyText(item.dns, copyBtn));
+row.appendChild(meta);
+row.appendChild(copyBtn);
+}
+list.appendChild(row);
+});
+card.appendChild(list);
+return card;
+}
+function renderAll() {
+const content = document.getElementById("content");
+content.innerHTML = "";
+if (state.s1.length || editMode) {
+content.appendChild(renderGroup("s1", "Servidor 1", "server-1"));
+}
+if (state.s2.length || editMode) {
+content.appendChild(renderGroup("s2", "Servidor 2", "server-2"));
+}
+if (state.other.length) {
+content.appendChild(renderGroup("other", "Outros", "server-other"));
+}
+if (!state.s1.length && !state.s2.length && !state.other.length && !editMode) {
+content.innerHTML = `<div class="state-box">Nenhum servidor cadastrado no momento.</div>`;
+}
+}
+function syncEditUi() {
+const hasToken = Boolean(getSavedToken());
+const bar = document.getElementById("editorBar");
+const toggleBtn = document.getElementById("toggleEditBtn");
+const reorderBtn = document.getElementById("toggleReorderBtn");
+const keyPanel = document.getElementById("keySetupPanel");
+toggleBtn.classList.toggle("hidden", !hasToken);
+if (!hasToken) {
+editMode = false;
+reorderMode = false;
+}
+if (!editMode) reorderMode = false;
+bar.classList.toggle("hidden", !editMode);
+document.body.classList.toggle("editing-active", editMode);
+if (editMode) keyPanel.classList.add("hidden");
+toggleBtn.textContent = editMode ? "Fechar" : "Editar DNS";
+reorderBtn.classList.toggle("active", reorderMode);
+reorderBtn.textContent = reorderMode ? "Concluir ordem" : "Reordenar";
+}
+async function loadServers() {
+const content = document.getElementById("content");
+const updatedAt = document.getElementById("updatedAt");
+content.innerHTML = `<div class="state-box"><div class="spinner"></div>Carregando servidores…</div>`;
+try {
+const { data, sha } = await fetchDnsJson();
+const servers = Array.isArray(data.servers) ? data.servers : [];
+const s1 = [];
+const s2 = [];
+const other = [];
+servers.forEach((entry) => {
+if (!entry || !entry.dns) return;
+const info = classifyServer(entry.name);
+const item = {
+name: entry.name || "",
+dns: String(entry.dns).trim(),
+order: extractOrder(entry.name)
+};
+if (info.key === "s1") s1.push(item);
+else if (info.key === "s2") s2.push(item);
+else other.push(item);
+});
+s1.sort((a, b) => a.order - b.order);
+s2.sort((a, b) => a.order - b.order);
+other.sort((a, b) => a.order - b.order);
+state = { s1, s2, other, originalSha: sha };
+updateStats();
+renderAll();
+const now = new Date();
+updatedAt.textContent = `Atualizado às ${now.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}`;
+} catch (err) {
+document.getElementById("totalCount").textContent = "—";
+document.getElementById("s1Count").textContent = "—";
+document.getElementById("s2Count").textContent = "—";
+const isPreview = location.protocol !== "http:" && location.protocol !== "https:";
+content.innerHTML = isPreview
+? `<div class="state-box">Prévia sem acesso direto à rede. Ao publicar no GitHub Pages, a lista e o painel de edição funcionam automaticamente.</div>`
+: `<div class="state-box error">Não foi possível carregar os servidores (${err.message}).</div>`;
+updatedAt.textContent = isPreview ? "Aguardando publicação" : "Falha ao carregar";
+}
+}
+document.getElementById("refreshBtn").addEventListener("click", () => {
+clearNotice();
+loadServers();
+});
+document.getElementById("toggleEditBtn").addEventListener("click", () => {
+clearNotice();
+editMode = !editMode;
+if (!editMode) reorderMode = false;
+syncEditUi();
+renderAll();
+});
+document.getElementById("toggleReorderBtn").addEventListener("click", () => {
+reorderMode = !reorderMode;
+syncEditUi();
+renderAll();
+});
+document.getElementById("cancelEditBtn").addEventListener("click", () => {
+clearNotice();
+editMode = false;
+reorderMode = false;
+syncEditUi();
+loadServers();
+});
+document.getElementById("saveGithubBtn").addEventListener("click", saveToGithub);
+let logoTapCount = 0;
+let logoTapTimer = null;
+document.getElementById("appLogo").addEventListener("click", () => {
+logoTapCount += 1;
+clearTimeout(logoTapTimer);
+if (logoTapCount >= 5) {
+logoTapCount = 0;
+clearNotice();
+renderTokenBox();
+document.getElementById("keySetupPanel").classList.remove("hidden");
+const input = document.getElementById("quickTokenInput");
+if (input) input.focus();
+return;
+}
+logoTapTimer = setTimeout(() => {
+logoTapCount = 0;
+}, 1500);
+});
+document.getElementById("quickCloseKeyBtn").addEventListener("click", () => {
+document.getElementById("keySetupPanel").classList.add("hidden");
+});
+window.addEventListener("error", (e) => {
+const content = document.getElementById("content");
+if (content && content.textContent.includes("Carregando")) {
+content.innerHTML = `<div class="state-box error">Erro ao iniciar a página: ${e.message}</div>`;
+document.getElementById("updatedAt").textContent = "Falha ao carregar";
+}
+});
+syncEditUi();
+loadServers();
+</script>
+</body>
+</html>
