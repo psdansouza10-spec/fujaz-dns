@@ -4,21 +4,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FUJAZ PLAY — Servidores</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Cpath fill='%230D2230' d='M27 5H81L103 27V81L81 103H27L5 81V27Z'/%3E%3Cpath fill='none' stroke='%2328DDF6' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' d='M10 60V29L29 10H79L91 22'/%3E%3Cpath fill='none' stroke='%23FFA21B' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' d='M98 48V79L79 98H29L17 86'/%3E%3Cpath fill='%23FFA21B' d='M25 86V41Q25 21 45 21H83L77 26H45Q30 26 30 42V81Z'/%3E%3Cpath fill='%2328DDF6' d='M33 82V40Q33 29 44 29H79L68 40H48Q45 40 45 44V47H64L53 58H45V71Z'/%3E%3Cpath fill='%23BAF7FF' d='M44 30H76L72 34H44Q38 34 38 40V68L35 72V40Q35 30 44 30Z'/%3E%3Cpath fill='%2308121C' stroke='%23FFA21B' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' d='M88 73A18 18 0 1 1 52 73A18 18 0 1 1 88 73Z'/%3E%3Cpath fill='none' stroke='%2328DDF6' stroke-width='1' stroke-linejoin='round' stroke-linecap='round' d='M85 73A15 15 0 1 1 55 73A15 15 0 1 1 85 73Z'/%3E%3Cpath fill='%23FFA21B' d='M65 63L80 73L65 83Z'/%3E%3Cpath fill='%23FFE1A2' d='M66 65L75 71L66 77Z'/%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #040708;
       --surface: #0d151b;
       --card: #101a22;
       --card-hover: #14222c;
+      --input-bg: #081016;
       --border: #1e313d;
       --cyan: #38ddf4;
       --cyan-soft: rgba(56, 221, 244, 0.12);
       --amber: #ffa829;
+      --amber-soft: rgba(255, 168, 41, 0.12);
       --green: #22c55e;
-      --green-soft: rgba(34, 197, 94, 0.14);
+      --green-soft: rgba(34, 197, 94, 0.16);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.12);
       --text: #f4f7fc;
       --muted: #98b0bf;
-      --danger: #f87171;
     }
 
     * {
@@ -35,7 +39,7 @@
         radial-gradient(700px 420px at 90% 100%, rgba(255, 168, 41, 0.08), transparent 70%),
         var(--bg);
       color: var(--text);
-      padding: 28px 16px 48px;
+      padding: 24px 16px 56px;
       line-height: 1.5;
     }
 
@@ -46,31 +50,52 @@
 
     .header {
       text-align: center;
-      margin-bottom: 28px;
+      margin-bottom: 22px;
+    }
+
+    .app-logo {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 14px;
+      display: block;
+      filter: drop-shadow(0 10px 26px rgba(40, 221, 246, 0.32));
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.12s ease;
+    }
+
+    .app-logo:active {
+      transform: scale(0.95);
+    }
+
+    .hidden {
+      display: none !important;
     }
 
     .logo-badge {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 8px 18px;
+      gap: 6px;
+      padding: 4px 11px;
       border-radius: 999px;
-      background: var(--cyan-soft);
-      border: 1px solid rgba(56, 221, 244, 0.35);
-      color: var(--cyan);
-      font-size: 12px;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.32);
+      color: #86efac;
+      font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      margin-bottom: 16px;
+      margin-top: 10px;
     }
 
     .logo-dot {
-      width: 8px;
-      height: 8px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: var(--green);
-      box-shadow: 0 0 10px var(--green);
+      box-shadow: 0 0 8px var(--green);
       animation: pulse 1.8s ease-in-out infinite;
     }
 
@@ -93,7 +118,7 @@
     .subtitle {
       color: var(--muted);
       font-size: 14px;
-      max-width: 520px;
+      max-width: 540px;
       margin: 0 auto;
     }
 
@@ -101,14 +126,14 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .stat {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 14px 16px;
+      padding: 14px 12px;
       text-align: center;
     }
 
@@ -131,7 +156,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 18px;
       flex-wrap: wrap;
     }
@@ -141,25 +166,170 @@
       color: var(--muted);
     }
 
-    .btn-refresh {
-      appearance: none;
-      border: 1px solid rgba(56, 221, 244, 0.4);
-      background: var(--cyan-soft);
-      color: var(--cyan);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 8px 14px;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: background 0.18s ease, transform 0.12s ease;
+    .toolbar-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .btn-refresh:hover {
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-cyan {
+      border-color: rgba(56, 221, 244, 0.45);
+      background: var(--cyan-soft);
+      color: var(--cyan);
+    }
+
+    .btn-cyan:hover {
       background: rgba(56, 221, 244, 0.22);
     }
 
-    .btn-refresh:active {
-      transform: scale(0.97);
+    .btn-amber {
+      border-color: rgba(255, 168, 41, 0.5);
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .btn-amber:hover {
+      background: rgba(255, 168, 41, 0.22);
+    }
+
+    .btn-green {
+      border-color: rgba(34, 197, 94, 0.55);
+      background: var(--green);
+      color: #03150a;
+      font-weight: 700;
+    }
+
+    .btn-green:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-green:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-danger {
+      border-color: rgba(248, 113, 113, 0.4);
+      background: var(--danger-soft);
+      color: var(--danger);
+      padding: 8px 11px;
+    }
+
+    .btn-small {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .editor-panel {
+      background: var(--surface);
+      border: 1px solid rgba(255, 168, 41, 0.42);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
+    }
+
+    .editor-panel.hidden {
+      display: none;
+    }
+
+    .editor-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--amber);
+      margin-bottom: 6px;
+    }
+
+    .editor-hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .token-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .token-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .text-input {
+      flex: 1;
+      min-width: 180px;
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-size: 13px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      outline: none;
+      transition: border-color 0.16s ease;
+    }
+
+    .text-input:focus {
+      border-color: var(--cyan);
+    }
+
+    .token-saved {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--green);
+      flex-wrap: wrap;
+    }
+
+    .notice {
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .notice.show {
+      display: block;
+    }
+
+    .notice.ok {
+      background: var(--green-soft);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #86efac;
+    }
+
+    .notice.err {
+      background: var(--danger-soft);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #fca5a5;
     }
 
     .groups {
@@ -183,6 +353,11 @@
       padding: 16px 20px;
       border-bottom: 1px solid var(--border);
       background: linear-gradient(90deg, rgba(56, 221, 244, 0.08), transparent 65%);
+      gap: 10px;
+    }
+
+    .group-card.server-2 .group-header {
+      background: linear-gradient(90deg, rgba(255, 168, 41, 0.08), transparent 65%);
     }
 
     .group-title {
@@ -249,6 +424,7 @@
       color: var(--muted);
       letter-spacing: 0.06em;
       text-transform: uppercase;
+      margin-bottom: 4px;
     }
 
     .dns-url {
@@ -256,7 +432,27 @@
       font-size: 13px;
       color: var(--text);
       word-break: break-all;
-      margin-top: 2px;
+    }
+
+    .edit-row-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .group-footer {
+      padding: 0 12px 14px;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .save-bar {
+      margin-top: 18px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
     }
 
     .btn-copy {
@@ -321,12 +517,15 @@
     }
 
     @media (max-width: 560px) {
+      .app-logo {
+        width: 96px;
+        height: 96px;
+      }
       .stats {
-        grid-template-columns: repeat(3, 1fr);
         gap: 8px;
       }
       .stat {
-        padding: 12px 8px;
+        padding: 12px 6px;
       }
       .stat-value {
         font-size: 20px;
@@ -334,8 +533,18 @@
       .dns-item {
         padding: 10px 12px;
       }
+      .dns-item.editing {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .edit-row-controls {
+        justify-content: flex-end;
+      }
       .dns-url {
         font-size: 12px;
+      }
+      .save-bar .btn {
+        flex: 1;
       }
     }
   </style>
@@ -343,12 +552,23 @@
 <body>
   <div class="container">
     <header class="header">
+      <svg id="appLogo" class="app-logo" viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo FUJAZ PLAY">
+        <path fill="#0D2230" d="M27 5H81L103 27V81L81 103H27L5 81V27Z" />
+        <path fill="none" stroke="#28DDF6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M10 60V29L29 10H79L91 22" />
+        <path fill="none" stroke="#FFA21B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M98 48V79L79 98H29L17 86" />
+        <path fill="#FFA21B" d="M25 86V41Q25 21 45 21H83L77 26H45Q30 26 30 42V81Z" />
+        <path fill="#28DDF6" d="M33 82V40Q33 29 44 29H79L68 40H48Q45 40 45 44V47H64L53 58H45V71Z" />
+        <path fill="#BAF7FF" d="M44 30H76L72 34H44Q38 34 38 40V68L35 72V40Q35 30 44 30Z" />
+        <path fill="#08121C" stroke="#FFA21B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M88 73A18 18 0 1 1 52 73A18 18 0 1 1 88 73Z" />
+        <path fill="none" stroke="#28DDF6" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" d="M85 73A15 15 0 1 1 55 73A15 15 0 1 1 85 73Z" />
+        <path fill="#FFA21B" d="M65 63L80 73L65 83Z" />
+        <path fill="#FFE1A2" d="M66 65L75 71L66 77Z" />
+      </svg>
+      <p class="subtitle">Central de DNS com atualização automática para o app <strong>FUJAZ PLAY</strong> (Android e Roku TV).</p>
       <div class="logo-badge">
         <span class="logo-dot"></span>
         Catálogo Ativo
       </div>
-      <h1>FUJAZ PLAY</h1>
-      <p class="subtitle">Lista oficial de servidores sincronizada automaticamente com o arquivo <strong>dns.json</strong>.</p>
     </header>
 
     <section class="stats">
@@ -368,8 +588,35 @@
 
     <div class="toolbar">
       <div class="updated" id="updatedAt">Verificando lista…</div>
-      <button class="btn-refresh" id="refreshBtn" type="button">Atualizar lista</button>
+      <div class="toolbar-actions">
+        <button class="btn btn-cyan" id="refreshBtn" type="button">Atualizar</button>
+        <button class="btn btn-amber hidden" id="toggleEditBtn" type="button">Editar DNS</button>
+      </div>
     </div>
+
+    <div id="notice" class="notice"></div>
+
+    <section id="keySetupPanel" class="editor-panel hidden">
+      <div class="editor-title">Acesso</div>
+      <div class="token-row">
+        <input id="quickTokenInput" type="password" class="text-input" placeholder="Chave (github_pat_...)" autocomplete="off" />
+        <button id="quickSaveTokenBtn" type="button" class="btn btn-green">Ativar edição</button>
+      </div>
+      <div class="save-bar" style="margin-top:12px;">
+        <button id="quickCloseKeyBtn" type="button" class="btn btn-small">Fechar</button>
+      </div>
+    </section>
+
+    <section id="editorPanel" class="editor-panel hidden">
+      <div class="editor-title">Editar rotas</div>
+
+      <div class="token-box" id="tokenBox"></div>
+
+      <div id="saveBar" class="save-bar">
+        <button class="btn" id="cancelEditBtn" type="button">Cancelar</button>
+        <button class="btn btn-green" id="saveGithubBtn" type="button">Salvar alterações</button>
+      </div>
+    </section>
 
     <main id="content" class="groups">
       <div class="state-box">
@@ -384,10 +631,24 @@
   </div>
 
   <script>
+    const REPO_OWNER = "psdansouza10-spec";
+    const REPO_NAME = "fujaz-dns";
+    const FILE_PATH = "dns.json";
+    const BRANCH = "main";
+    const TOKEN_STORAGE_KEY = "fujaz_github_token";
+
     const REMOTE_DNS_SOURCES = [
-      "https://raw.githubusercontent.com/psdansouza10-spec/fujaz-dns/main/dns.json",
-      "https://psdansouza10-spec.github.io/fujaz-dns/dns.json"
+      `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${BRANCH}/${FILE_PATH}`,
+      `https://${REPO_OWNER}.github.io/${REPO_NAME}/${FILE_PATH}`
     ];
+
+    let editMode = false;
+    let state = {
+      s1: [],
+      s2: [],
+      other: [],
+      originalSha: ""
+    };
 
     function classifyServer(name) {
       const compact = String(name || "").toLowerCase().replace(/[\s_-]+/g, "");
@@ -401,23 +662,86 @@
       return m ? parseInt(m[1], 10) : 9999;
     }
 
-    function getCandidateUrls() {
-      const ts = Date.now();
-      const urls = [];
-      const isHttp = location.protocol === "http:" || location.protocol === "https:";
-      if (isHttp) {
-        urls.push(`./dns.json?t=${ts}`);
-      }
-      REMOTE_DNS_SOURCES.forEach((u) => urls.push(`${u}?t=${ts}`));
-      return urls;
+    function showNotice(msg, type = "ok") {
+      const el = document.getElementById("notice");
+      el.textContent = msg;
+      el.className = `notice show ${type}`;
     }
 
-    async function fetchDnsJson() {
-      const urls = getCandidateUrls();
-      let lastError = null;
-      for (const url of urls) {
-        try {
-          const res = await fetch(url, { cache: "no-store" });
+    function clearNotice() {
+      const el = document.getElementById("notice");
+      el.textContent = "";
+      el.className = "notice";
+    }
+
+    function getSavedToken() {
+      try {
+        return localStorage.getItem(TOKEN_STORAGE_KEY) || "";
+      } catch {
+        return "";
+      }
+    }
+
+    function setSavedToken(token) {
+      try {
+        if (token) localStorage.setItem(TOKEN_STORAGE_KEY, token.trim());
+        else localStorage.removeItem(TOKEN_STORAGE_KEY);
+      } catch {
+        // localStorage unavailable
+      }
+    }
+
+    function renderTokenBox() {
+      const box = document.getElementById("tokenBox");
+      const token = getSavedToken();
+      box.innerHTML = "";
+
+      if (token) {
+        const row = document.createElement("div");
+        row.className = "token-saved";
+
+        const label = document.createElement("span");
+        label.textContent = "✓ Chave ativa";
+
+        const btnClear = document.createElement("button");
+        btnClear.type = "button";
+        btnClear.className = "btn btn-danger btn-small";
+        btnClear.textContent = "Trocar chave";
+        btnClear.addEventListener("click", () => {
+          setSavedToken("");
+          editMode = false;
+          syncEditUi();
+          renderAll();
+          showNotice("Chave removida deste aparelho.", "ok");
+        });
+
+        row.appendChild(label);
+        row.appendChild(btnClear);
+        box.appendChild(row);
+      } else {
+        const title = document.createElement("div");
+        title.style.fontSize = "12px";
+        title.style.color = "#f4f7fc";
+        title.style.fontWeight = "600";
+        title.textContent = "Chave:";
+
+        const row = document.createElement("div");
+        row.className = "token-row";
+
+        const input = document.createElement("input");
+        input.type = "password";
+        input.className = "text-input";
+        input.placeholder = "Cole aqui seu token (github_pat_...)";
+        input.autocomplete = "off";
+
+        const btnSave = document.createElement("button");
+        btnSave.type = "button";
+        btnSave.className = "btn btn-cyan";
+        btnSave.textContent = "Salvar chave";
+        btnSave.addEventListener("click", () => {
+          const val = input.value.trim();
+          if (!val) {
+            showNotice("Cole o token do GitHub ch(url, { cache: "no-store" });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           return await res.json();
         } catch (err) {
