@@ -4,25 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FUJAZ PLAY — Servidores</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Cpath fill='%230D2230' d='M27 5H81L103 27V81L81 103H27L5 81V27Z'/%3E%3Cpath fill='none' stroke='%2328DDF6' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' d='M10 60V29L29 10H79L91 22'/%3E%3Cpath fill='none' stroke='%23FFA21B' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' d='M98 48V79L79 98H29L17 86'/%3E%3Cpath fill='%23FFA21B' d='M25 86V41Q25 21 45 21H83L77 26H45Q30 26 30 42V81Z'/%3E%3Cpath fill='%2328DDF6' d='M33 82V40Q33 29 44 29H79L68 40H48Q45 40 45 44V47H64L53 58H45V71Z'/%3E%3Cpath fill='%23BAF7FF' d='M44 30H76L72 34H44Q38 34 38 40V68L35 72V40Q35 30 44 30Z'/%3E%3Cpath fill='%2308121C' stroke='%23FFA21B' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' d='M88 73A18 18 0 1 1 52 73A18 18 0 1 1 88 73Z'/%3E%3Cpath fill='none' stroke='%2328DDF6' stroke-width='1' stroke-linejoin='round' stroke-linecap='round' d='M85 73A15 15 0 1 1 55 73A15 15 0 1 1 85 73Z'/%3E%3Cpath fill='%23FFA21B' d='M65 63L80 73L65 83Z'/%3E%3Cpath fill='%23FFE1A2' d='M66 65L75 71L66 77Z'/%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #040708;
       --surface: #0d151b;
       --card: #101a22;
       --card-hover: #14222c;
-      --input-bg: #081016;
       --border: #1e313d;
       --cyan: #38ddf4;
       --cyan-soft: rgba(56, 221, 244, 0.12);
       --amber: #ffa829;
-      --amber-soft: rgba(255, 168, 41, 0.12);
       --green: #22c55e;
-      --green-soft: rgba(34, 197, 94, 0.16);
-      --danger: #f87171;
-      --danger-soft: rgba(248, 113, 113, 0.12);
+      --green-soft: rgba(34, 197, 94, 0.14);
       --text: #f4f7fc;
       --muted: #98b0bf;
+      --danger: #f87171;
     }
 
     * {
@@ -39,7 +35,7 @@
         radial-gradient(700px 420px at 90% 100%, rgba(255, 168, 41, 0.08), transparent 70%),
         var(--bg);
       color: var(--text);
-      padding: 24px 16px 56px;
+      padding: 28px 16px 48px;
       line-height: 1.5;
     }
 
@@ -50,52 +46,31 @@
 
     .header {
       text-align: center;
-      margin-bottom: 22px;
-    }
-
-    .app-logo {
-      width: 112px;
-      height: 112px;
-      margin: 0 auto 14px;
-      display: block;
-      filter: drop-shadow(0 10px 26px rgba(40, 221, 246, 0.32));
-      cursor: pointer;
-      user-select: none;
-      -webkit-user-select: none;
-      -webkit-tap-highlight-color: transparent;
-      transition: transform 0.12s ease;
-    }
-
-    .app-logo:active {
-      transform: scale(0.95);
-    }
-
-    .hidden {
-      display: none !important;
+      margin-bottom: 28px;
     }
 
     .logo-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 11px;
+      gap: 10px;
+      padding: 8px 18px;
       border-radius: 999px;
-      background: rgba(34, 197, 94, 0.1);
-      border: 1px solid rgba(34, 197, 94, 0.32);
-      color: #86efac;
-      font-size: 10px;
+      background: var(--cyan-soft);
+      border: 1px solid rgba(56, 221, 244, 0.35);
+      color: var(--cyan);
+      font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      margin-top: 10px;
+      margin-bottom: 16px;
     }
 
     .logo-dot {
-      width: 6px;
-      height: 6px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: var(--green);
-      box-shadow: 0 0 8px var(--green);
+      box-shadow: 0 0 10px var(--green);
       animation: pulse 1.8s ease-in-out infinite;
     }
 
@@ -118,7 +93,7 @@
     .subtitle {
       color: var(--muted);
       font-size: 14px;
-      max-width: 540px;
+      max-width: 520px;
       margin: 0 auto;
     }
 
@@ -126,14 +101,14 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
     }
 
     .stat {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 14px 12px;
+      padding: 14px 16px;
       text-align: center;
     }
 
@@ -156,7 +131,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       margin-bottom: 18px;
       flex-wrap: wrap;
     }
@@ -166,170 +141,25 @@
       color: var(--muted);
     }
 
-    .toolbar-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
+    .btn-refresh {
       appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 9px 14px;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.97);
-    }
-
-    .btn-cyan {
-      border-color: rgba(56, 221, 244, 0.45);
+      border: 1px solid rgba(56, 221, 244, 0.4);
       background: var(--cyan-soft);
       color: var(--cyan);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.12s ease;
     }
 
-    .btn-cyan:hover {
+    .btn-refresh:hover {
       background: rgba(56, 221, 244, 0.22);
     }
 
-    .btn-amber {
-      border-color: rgba(255, 168, 41, 0.5);
-      background: var(--amber-soft);
-      color: var(--amber);
-    }
-
-    .btn-amber:hover {
-      background: rgba(255, 168, 41, 0.22);
-    }
-
-    .btn-green {
-      border-color: rgba(34, 197, 94, 0.55);
-      background: var(--green);
-      color: #03150a;
-      font-weight: 700;
-    }
-
-    .btn-green:hover {
-      filter: brightness(1.08);
-    }
-
-    .btn-green:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .btn-danger {
-      border-color: rgba(248, 113, 113, 0.4);
-      background: var(--danger-soft);
-      color: var(--danger);
-      padding: 8px 11px;
-    }
-
-    .btn-small {
-      padding: 6px 10px;
-      font-size: 12px;
-      border-radius: 8px;
-    }
-
-    .editor-panel {
-      background: var(--surface);
-      border: 1px solid rgba(255, 168, 41, 0.42);
-      border-radius: 20px;
-      padding: 18px;
-      margin-bottom: 18px;
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
-    }
-
-    .editor-panel.hidden {
-      display: none;
-    }
-
-    .editor-title {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--amber);
-      margin-bottom: 6px;
-    }
-
-    .editor-hint {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    .token-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-
-    .token-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 8px;
-      flex-wrap: wrap;
-    }
-
-    .text-input {
-      flex: 1;
-      min-width: 180px;
-      width: 100%;
-      background: var(--input-bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      color: var(--text);
-      font-size: 13px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      outline: none;
-      transition: border-color 0.16s ease;
-    }
-
-    .text-input:focus {
-      border-color: var(--cyan);
-    }
-
-    .token-saved {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 12px;
-      color: var(--green);
-      flex-wrap: wrap;
-    }
-
-    .notice {
-      border-radius: 12px;
-      padding: 11px 14px;
-      font-size: 13px;
-      margin-bottom: 14px;
-      display: none;
-    }
-
-    .notice.show {
-      display: block;
-    }
-
-    .notice.ok {
-      background: var(--green-soft);
-      border: 1px solid rgba(34, 197, 94, 0.45);
-      color: #86efac;
-    }
-
-    .notice.err {
-      background: var(--danger-soft);
-      border: 1px solid rgba(248, 113, 113, 0.45);
-      color: #fca5a5;
+    .btn-refresh:active {
+      transform: scale(0.97);
     }
 
     .groups {
@@ -353,11 +183,6 @@
       padding: 16px 20px;
       border-bottom: 1px solid var(--border);
       background: linear-gradient(90deg, rgba(56, 221, 244, 0.08), transparent 65%);
-      gap: 10px;
-    }
-
-    .group-card.server-2 .group-header {
-      background: linear-gradient(90deg, rgba(255, 168, 41, 0.08), transparent 65%);
     }
 
     .group-title {
@@ -406,6 +231,348 @@
       border-radius: 12px;
       padding: 12px 14px;
       transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .dns-item:hover {
+      background: var(--card-hover);
+      border-color: rgba(56, 221, 244, 0.32);
+    }
+
+    .dns-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .dns-index {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .dns-url {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      color: var(--text);
+      word-break: break-all;
+      margin-top: 2px;
+    }
+
+    .btn-copy {
+      flex-shrink: 0;
+      appearance: none;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-copy:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .btn-copy.copied {
+      border-color: var(--green);
+      color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .state-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .state-box.error {
+      border-color: rgba(248, 113, 113, 0.4);
+      color: var(--danger);
+    }
+
+    .spinner {
+      width: 28px;
+      height: 28px;
+      border: 3px solid rgba(56, 221, 244, 0.2);
+      border-top-color: var(--cyan);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 12px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 30px;
+      color: var(--muted);
+      font-size: 12px;
+      opacity: 0.85;
+    }
+
+    @media (max-width: 560px) {
+      .stats {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+      .stat {
+        padding: 12px 8px;
+      }
+      .stat-value {
+        font-size: 20px;
+      }
+      .dns-item {
+        padding: 10px 12px;
+      }
+      .dns-url {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo-badge">
+        <span class="logo-dot"></span>
+        Catálogo Ativo
+      </div>
+      <h1>FUJAZ PLAY</h1>
+      <p class="subtitle">Lista oficial de servidores sincronizada automaticamente com o arquivo <strong>dns.json</strong>.</p>
+    </header>
+
+    <section class="stats">
+      <div class="stat">
+        <div class="stat-value" id="totalCount">—</div>
+        <div class="stat-label">Endereços</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value" id="s1Count">—</div>
+        <div class="stat-label">Servidor 1</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value" id="s2Count">—</div>
+        <div class="stat-label">Servidor 2</div>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="updated" id="updatedAt">Verificando lista…</div>
+      <button class="btn-refresh" id="refreshBtn" type="button">Atualizar lista</button>
+    </div>
+
+    <main id="content" class="groups">
+      <div class="state-box">
+        <div class="spinner"></div>
+        Carregando servidores…
+      </div>
+    </main>
+
+    <footer class="footer">
+      FUJAZ PLAY · Atualização automática para Roku TV e Android
+    </footer>
+  </div>
+
+  <script>
+    const REMOTE_DNS_SOURCES = [
+      "https://raw.githubusercontent.com/psdansouza10-spec/fujaz-dns/main/dns.json",
+      "https://psdansouza10-spec.github.io/fujaz-dns/dns.json"
+    ];
+
+    function classifyServer(name) {
+      const compact = String(name || "").toLowerCase().replace(/[\s_-]+/g, "");
+      if (compact.includes("p2cine")) return { key: "s1", title: "Servidor 1", cls: "server-1" };
+      if (compact.includes("uniplay")) return { key: "s2", title: "Servidor 2", cls: "server-2" };
+      return { key: "other", title: "Outros", cls: "server-other" };
+    }
+
+    function extractOrder(name) {
+      const m = String(name || "").match(/(\d+)\s*$/);
+      return m ? parseInt(m[1], 10) : 9999;
+    }
+
+    function getCandidateUrls() {
+      const ts = Date.now();
+      const urls = [];
+      const isHttp = location.protocol === "http:" || location.protocol === "https:";
+      if (isHttp) {
+        urls.push(`./dns.json?t=${ts}`);
+      }
+      REMOTE_DNS_SOURCES.forEach((u) => urls.push(`${u}?t=${ts}`));
+      return urls;
+    }
+
+    async function fetchDnsJson() {
+      const urls = getCandidateUrls();
+      let lastError = null;
+      for (const url of urls) {
+        try {
+          const res = await fetch(url, { cache: "no-store" });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return await res.json();
+        } catch (err) {
+          lastError = err;
+        }
+      }
+      throw lastError || new Error("Sem conexão com o catálogo");
+    }
+
+    async function copyText(text, btn) {
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = "Copiado!";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = "Copiar";
+          btn.classList.remove("copied");
+        }, 1600);
+      } catch {
+        const input = document.createElement("textarea");
+        input.value = text;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand("copy");
+        document.body.removeChild(input);
+        btn.textContent = "Copiado!";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = "Copiar";
+          btn.classList.remove("copied");
+        }, 1600);
+      }
+    }
+
+    function renderGroup(groupTitle, groupClass, items) {
+      const card = document.createElement("section");
+      card.className = `group-card ${groupClass}`;
+
+      const header = document.createElement("div");
+      header.className = "group-header";
+
+      const title = document.createElement("div");
+      title.className = "group-title";
+      const bar = document.createElement("span");
+      bar.className = "group-bar";
+      title.appendChild(bar);
+      title.appendChild(document.createTextNode(groupTitle));
+
+      const badge = document.createElement("span");
+      badge.className = "group-badge";
+      badge.textContent = `${items.length} ativo${items.length === 1 ? "" : "s"}`;
+
+      header.appendChild(title);
+      header.appendChild(badge);
+      card.appendChild(header);
+
+      const list = document.createElement("div");
+      list.className = "dns-list";
+
+      items.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = "dns-item";
+
+        const meta = document.createElement("div");
+        meta.className = "dns-meta";
+
+        const label = document.createElement("div");
+        label.className = "dns-index";
+        label.textContent = `Rota ${idx + 1}`;
+
+        const url = document.createElement("div");
+        url.className = "dns-url";
+        url.textContent = item.dns;
+
+        meta.appendChild(label);
+        meta.appendChild(url);
+
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "btn-copy";
+        copyBtn.textContent = "Copiar";
+        copyBtn.addEventListener("click", () => copyText(item.dns, copyBtn));
+
+        row.appendChild(meta);
+        row.appendChild(copyBtn);
+        list.appendChild(row);
+      });
+
+      card.appendChild(list);
+      return card;
+    }
+
+    async function loadServers() {
+      const content = document.getElementById("content");
+      const updatedAt = document.getElementById("updatedAt");
+      const totalEl = document.getElementById("totalCount");
+      const s1El = document.getElementById("s1Count");
+      const s2El = document.getElementById("s2Count");
+
+      content.innerHTML = `<div class="state-box"><div class="spinner"></div>Carregando servidores…</div>`;
+
+      try {
+        const data = await fetchDnsJson();
+        const servers = Array.isArray(data.servers) ? data.servers : [];
+
+        const s1 = [];
+        const s2 = [];
+        const other = [];
+
+        servers.forEach((entry) => {
+          if (!entry || !entry.dns) return;
+          const info = classifyServer(entry.name);
+          const item = { name: entry.name || "", dns: String(entry.dns).trim(), order: extractOrder(entry.name) };
+          if (info.key === "s1") s1.push(item);
+          else if (info.key === "s2") s2.push(item);
+          else other.push(item);
+        });
+
+        s1.sort((a, b) => a.order - b.order);
+        s2.sort((a, b) => a.order - b.order);
+        other.sort((a, b) => a.order - b.order);
+
+        totalEl.textContent = s1.length + s2.length + other.length;
+        s1El.textContent = s1.length;
+        s2El.textContent = s2.length;
+
+        content.innerHTML = "";
+        if (s1.length) content.appendChild(renderGroup("Servidor 1", "server-1", s1));
+        if (s2.length) content.appendChild(renderGroup("Servidor 2", "server-2", s2));
+        if (other.length) content.appendChild(renderGroup("Outros", "server-other", other));
+
+        if (!s1.length && !s2.length && !other.length) {
+          content.innerHTML = `<div class="state-box">Nenhum endereço encontrado no arquivo dns.json.</div>`;
+        }
+
+        const now = new Date();
+        updatedAt.textContent = `Atualizado às ${now.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}`;
+      } catch (err) {
+        totalEl.textContent = "—";
+        s1El.textContent = "—";
+        s2El.textContent = "—";
+        const isPreview = location.protocol !== "http:" && location.protocol !== "https:";
+        content.innerHTML = isPreview
+          ? `<div class="state-box">Prévia sem acesso direto à rede. Ao publicar no GitHub Pages ao lado do <strong>dns.json</strong>, a lista aparece aqui automaticamente.</div>`
+          : `<div class="state-box error">Não foi possível carregar o dns.json (${err.message}).</div>`;
+        updatedAt.textContent = isPreview ? "Aguardando publicação" : "Falha ao carregar";
+      }
+    }
+
+    document.getElementById("refreshBtn").addEventListener("click", loadServers);
+    loadServers();
+  </script>
+</body>
+</html>
+ ease, border-color 0.16s ease;
     }
 
     .dns-item:hover {
