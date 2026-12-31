@@ -1,18 +1,64 @@
 {
   "servers": [
-    { "name": "P2CINE 1", "dns": "https://ckinck1.com" },
-    { "name": "P2CINE 2", "dns": "http://fs227.com" },
-    { "name": "P2CINE 3", "dns": "http://vinjuzt.shop" },
-    { "name": "P2CINE 4", "dns": "http://mt640.com" },
-    { "name": "P2CINE 5", "dns": "http://dr446.com" },
-    { "name": "P2CINE 6", "dns": "http://ded34.com" },
-    { "name": "P2CINE 7", "dns": "http://erihys.site" },
-    { "name": "UNIPLAY 1", "dns": "http://fztip.online" },
-    { "name": "UNIPLAY 2", "dns": "http://fuztip.store" },
-    { "name": "UNIPLAY 3", "dns": "http://luinsponps.com" },
-    { "name": "UNIPLAY 4", "dns": "http://luptupsbups.com" },
-    { "name": "UNIPLAY 5", "dns": "http://xuxutz.store" },
-    { "name": "UNIPLAY 6", "dns": "http://pxdat99.store" },
-    { "name": "UNIPLAY 7", "dns": "http://eribrz.sbs" }
+    {
+      "name": "P2CINE 1",
+      "dns": "https://ckinck1.com"
+    },
+    {
+      "name": "P2CINE 2",
+      "dns": "http://fs227.com"
+    },
+    {
+      "name": "P2CINE 3",
+      "dns": "http://vinjuzt.shop"
+    },
+    {
+      "name": "P2CINE 4",
+      "dns": "http://mt640.com"
+    },
+    {
+      "name": "P2CINE 5",
+      "dns": "http://dr446.com"
+    },
+    {
+      "name": "P2CINE 6",
+      "dns": "http://ded34.com"
+    },
+    {
+      "name": "P2CINE 7",
+      "dns": "http://erihys.site"
+    },
+    {
+      "name": "P2CINE 8",
+      "dns": "http://abacacigemini.com"
+    },
+    {
+      "name": "UNIPLAY 1",
+      "dns": "http://fztip.online"
+    },
+    {
+      "name": "UNIPLAY 2",
+      "dns": "http://fuztip.store"
+    },
+    {
+      "name": "UNIPLAY 3",
+      "dns": "http://luinsponps.com"
+    },
+    {
+      "name": "UNIPLAY 4",
+      "dns": "http://luptupsbups.com"
+    },
+    {
+      "name": "UNIPLAY 5",
+      "dns": "http://xuxutz.store"
+    },
+    {
+      "name": "UNIPLAY 6",
+      "dns": "http://pxdat99.store"
+    },
+    {
+      "name": "UNIPLAY 7",
+      "dns": "http://eribrz.sbs"
+    }
   ]
 }
